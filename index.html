@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evelin Monster Wrapped 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Permanent+Marker&family=Rubik:wght@400;600;800&display=swap">
+<style>
+/* VOICE: retrospectiva de amiga — exagerada, debochada, carinhosa no fundo.
+   IDEA: stories de "Wrapped" que se comportam como uma geladeira de posto: cada slide é uma lata.
+   PICTURE: latas desenhadas em SVG nas cores de cada sabor, arranhões verdes de garra.
+   COLOUR and TYPE: preto absoluto + verde neon; cada sabor assume o slide dele. Anton nos números, Permanent Marker nos rabiscos, Rubik no texto.
+   LAYOUT: carrossel horizontal em tela cheia, barras de progresso no topo, setas embaixo. */
+:root{color-scheme:dark;--bg:#070807;--ink:#f3f6ee;--green:#8be000;--dim:#9aa392;
+  --ufm:#2bd1b5;--ufm2:#ff9a2e;--zu:#f2f4f5;--zu2:#b9c2c9;--usd:#ff8fc4;--usd2:#b58cff;--ml:#1a8fe0;--ml2:#ff6a3d}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow:hidden}
+.deck{height:100dvh;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth}
+.deck::-webkit-scrollbar{display:none}
+.s{flex:0 0 100%;height:100dvh;scroll-snap-align:start;position:relative;overflow-y:auto;overflow-x:hidden;
+  display:flex;flex-direction:column;justify-content:safe center;padding:76px max(6vw,20px) 96px;isolation:isolate}
+.in{width:100%;max-width:760px;margin:0 auto}
+.big{font:400 clamp(72px,19vw,200px)/.9 Anton,Impact,sans-serif;letter-spacing:-.01em;margin:0}
+h1,h2{font:400 clamp(34px,7vw,56px)/1.05 Anton,Impact,sans-serif;margin:0 0 14px;text-wrap:balance}
+.k{font:400 clamp(20px,4vw,26px)/1.2 "Permanent Marker",cursive;color:var(--green);margin:0 0 10px;transform:rotate(-2deg);display:inline-block}
+p{margin:0 0 12px;max-width:60ch;font-size:clamp(16px,2.4vw,18px)}
+.note{font-size:13px;color:var(--dim)}
+.claw{position:absolute;z-index:-1;opacity:.9;pointer-events:none}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px;margin-top:18px}
+.card{background:rgba(255,255,255,.06);border-radius:18px;padding:16px 18px}
+.card b{display:block;font:400 clamp(34px,6vw,48px)/1 Anton,sans-serif;margin-bottom:6px}
+.card span{font-size:15px;color:#d6dccf}
+/* chrome */
+.bars{position:fixed;top:0;left:0;right:0;display:flex;gap:4px;padding:12px max(4vw,12px);z-index:10}
+.bars button{flex:1;height:22px;border:0;background:none;padding:9px 0;cursor:pointer}
+.bars button i{display:block;height:4px;border-radius:2px;background:rgba(255,255,255,.25);overflow:hidden}
+.bars button i::after{content:"";display:block;height:100%;width:0;background:var(--ink)}
+.bars button.done i::after{width:100%}
+.nav{position:fixed;bottom:16px;left:0;right:0;display:flex;justify-content:center;gap:12px;z-index:10}
+.nav button{width:52px;height:52px;border-radius:50%;border:2px solid rgba(255,255,255,.35);background:rgba(0,0,0,.55);color:var(--ink);font-size:22px;cursor:pointer;backdrop-filter:blur(6px)}
+.nav button:focus-visible,.bars button:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.nav span{align-self:center;font:600 14px Rubik;color:var(--dim);min-width:56px;text-align:center}
+/* slide themes */
+.intro{background:radial-gradient(120% 80% at 80% 10%,#1b3300 0,var(--bg) 60%)}
+.ufm{background:linear-gradient(160deg,#5fe6cd 0,#17b8a6 55%,#0a7f78);color:#03221e}
+.ufm .k{color:#03221e}.ufm .card{background:rgba(0,0,0,.12);box-shadow:inset 4px 0 0 var(--ufm2)}.ufm .card span,.ufm .note{color:#063a33}
+.zu{background:linear-gradient(170deg,#ffffff,#dfe5ea);color:#111}
+.zu .k{color:#3d7a00}.zu .card{background:rgba(0,0,0,.06)}.zu .card span,.zu .note{color:#444}
+.usd{background:linear-gradient(150deg,var(--usd) 0,#e48ee8 50%,var(--usd2));color:#2a0a25}
+.usd .k{color:#2a0a25}.usd .card{background:rgba(255,255,255,.25)}.usd .card span,.usd .note{color:#4a1a45}
+.ml{background:radial-gradient(90% 70% at 20% 20%,#5cc8ff,var(--ml) 45%,#0a3f80);color:#fff}
+.ml .k{color:#ffde59}.ml .card{background:rgba(0,0,0,.18)}
+.caf{background:#0d0f0b}
+.green{background:var(--green);color:#071000}.green .k{color:#071000}.green .card{background:rgba(0,0,0,.1)}.green .card span,.green .note{color:#1f3300}
+/* pictures */
+.waffle{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;margin:22px 0 10px;max-width:560px}
+.waffle svg{width:100%;height:auto;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:#d6dccf}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.rank{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:14px}
+.rank li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:12px}
+.rank .n{font:400 34px/1 Anton,sans-serif;color:var(--dim)}
+.rank .t{font-weight:800;font-size:clamp(16px,2.6vw,19px)}
+.rank .bar{height:12px;border-radius:6px;margin-top:6px;width:0;transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+.rank .v{font:400 26px/1 Anton,sans-serif;white-space:nowrap}
+.hero-can{width:clamp(120px,26vw,190px);float:right;margin:0 0 10px 18px;filter:drop-shadow(0 18px 24px rgba(0,0,0,.35));transform:rotate(8deg)}
+.months{display:flex;align-items:flex-end;gap:6px;height:220px;margin:22px 0 8px}
+.months div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:6px}
+.months b{font:400 18px Anton,sans-serif}
+.months u{display:block;width:100%;border-radius:6px 6px 2px 2px;background:var(--green);height:0;transition:height 1s cubic-bezier(.2,.8,.2,1);text-decoration:none}
+.months u.max{background:var(--ufm)}
+.months small{font-size:13px;color:var(--dim)}
+.meter{height:22px;border-radius:11px;background:rgba(255,255,255,.1);overflow:hidden;margin:10px 0 4px}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--green),#e9ff70);width:0;transition:width 1.4s}
+.summary{background:#000;border-radius:26px;padding:22px;border:2px solid var(--green);box-shadow:0 0 60px rgba(139,224,0,.25);position:relative;overflow:hidden}
+.summary dl{display:grid;grid-template-columns:1fr 1fr;gap:14px 20px;margin:16px 0 0}
+.summary dt{font-size:13px;color:var(--dim)}.summary dd{margin:0;font:400 24px/1.1 Anton,sans-serif}
+.src a{color:var(--green)}
+.src li{margin-bottom:6px;font-size:14px}
+@media(max-width:600px){.hero-can{width:110px}.months small{font-size:11px}.months b{font-size:14px}.waffle{gap:4px}}
+@media(prefers-reduced-motion:reduce){.deck{scroll-behavior:auto}.rank .bar,.months u,.meter i{transition:none}}
+</style>
+</head>
+<body>
+<div class="bars" id="bars" aria-label="Slides"></div>
+
+<main class="deck" id="deck">
+
+<section class="s intro" aria-label="Abertura">
+  <svg class="claw" viewBox="0 0 200 300" style="right:-4%;top:6%;width:min(52vw,420px)"><g fill="none" stroke="#8be000" stroke-linecap="round"><path d="M40 10 C 30 120 50 200 30 290" stroke-width="16"/><path d="M100 0 C 95 110 110 210 96 300" stroke-width="18"/><path d="M160 14 C 150 120 170 200 152 286" stroke-width="15"/></g></svg>
+  <div class="in">
+    <p class="k">Evelin, chegou a hora.</p>
+    <h1 class="big">Seu 2026<br>foi <span style="color:var(--green)">monstro.</span></h1>
+    <p style="margin-top:18px">A gente juntou cada lata, cada "só mais uma" e cada "hoje eu não vou tomar" (mentira). Isso aqui é sua retrospectiva oficial-não-oficial de energético.</p>
+    <p class="note">Arraste, use as setas ou toque nas barrinhas lá em cima.</p>
+  </div>
+</section>
+
+<section class="s" aria-label="Total de latas">
+  <div class="in">
+    <p class="k">Este ano você abriu…</p>
+    <p class="big"><span data-count="59">59</span> latas</p>
+    <div class="waffle" id="waffle" role="img" aria-label="59 latas: 33 Ultra Fiesta Mango, 21 Zero Ultra, 3 e meia Ultra Strawberry Dreams, 1 e meia Mango Loco"></div>
+    <div class="legend"><span><i style="background:var(--ufm)"></i>Ultra Fiesta Mango</span><span><i style="background:var(--zu)"></i>Zero Ultra</span><span><i style="background:var(--usd)"></i>Strawberry Dreams</span><span><i style="background:var(--ml)"></i>Mango Loco</span></div>
+    <p class="note" style="margin-top:8px">As latas apagadas foram divididas. Contamos só a metade que desceu pela sua garganta. Somos justos. Às vezes.</p>
+  </div>
+</section>
+
+<section class="s" aria-label="Volume">
+  <div class="in">
+    <p class="k">Em litros, pra doer mais</p>
+    <p class="big"><span data-count="27.9" data-dec="1">27,9</span> L</p>
+    <p>59 latas de 473 ml. Dá pra encher <b>1,4 galão de água de 20 L</b>, só que gaseificado e com gosto de manga.</p>
+    <div class="grid2">
+      <div class="card"><b>9,3 m</b><span>de latas empilhadas. Quase duas girafas adultas. A girafa ficaria acordada até 2027.</span></div>
+      <div class="card"><b>~0,9 kg</b><span>de alumínio. Dá pra reciclar e virar… mais 59 latas. O ciclo da vida.</span></div>
+      <div class="card"><b>1 a cada 6 dias</b><span>em média. Mais regular que muita gente na academia.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="s" aria-label="Top sabores">
+  <div class="in">
+    <p class="k">Seu top sabores 2026</p>
+    <h2>A playlist que tocou no seu fígado</h2>
+    <ol class="rank" id="rank"></ol>
+    <p class="note" style="margin-top:16px">58,5% de tudo que você bebeu tinha manga. Isso não é preferência, é identidade.</p>
+  </div>
+</section>
+
+<section class="s ufm" aria-label="Ultra Fiesta Mango">
+  <div class="in">
+    <div class="hero-can" data-can="ufm"></div>
+    <p class="k">Seu sabor nº 1 — a artista do ano</p>
+    <h2>Ultra Fiesta Mango</h2>
+    <p class="big" style="font-size:clamp(80px,22vw,180px)"><span data-count="33">33</span> latas</p>
+    <p>Você ouviu… quer dizer, bebeu esse sabor em 55,9% das vezes. Se ele fosse um cantor, você estaria no top 0,001% de ouvintes e receberia um vídeo de agradecimento.</p>
+    <div class="grid2">
+      <div class="card"><b>15,6 L</b><span>de festa de manga. Sem açúcar, com zero arrependimento.</span></div>
+      <div class="card"><b>~4,75 g</b><span>de cafeína só dele (144 mg por lata, segundo a própria Monster Brasil).</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="s zu" aria-label="Zero Ultra">
+  <div class="in">
+    <div class="hero-can" data-can="zu"></div>
+    <p class="k">Vice-campeã: a lata branca</p>
+    <h2>Zero Ultra</h2>
+    <p class="big" style="font-size:clamp(80px,22vw,180px)"><span data-count="21">21</span> latas</p>
+    <p>O sabor que ninguém sabe descrever. Cítrico? Sei lá? "Gosto de branco"? Você também não sabe, mas tomou 21 vezes pra tentar descobrir.</p>
+    <div class="grid2">
+      <div class="card"><b>35,6%</b><span>do seu ano. A lata mais "estou no controle da minha vida" da geladeira.</span></div>
+      <div class="card"><b>~10 L</b><span>de líquido branco-prateado que combina com absolutamente nenhuma decisão financeira.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="s usd" aria-label="Ultra Strawberry Dreams">
+  <div class="in">
+    <div class="hero-can" data-can="usd"></div>
+    <p class="k">O casinho do ano</p>
+    <h2>Ultra Strawberry Dreams</h2>
+    <p class="big" style="font-size:clamp(80px,22vw,180px)">3½</p>
+    <p>Três inteiras e uma dividida. Dividir sonho de morango é bonito, mas a gente sabe que você ficou olhando a outra pessoa beber com uma leve vontade de cometer um crime.</p>
+    <div class="grid2">
+      <div class="card"><b>5,9%</b><span>do ano. Pouco, mas intenso. Tipo paixão de verão.</span></div>
+      <div class="card"><b>1,66 L</b><span>de sonho rosa. Nenhum unicórnio foi ferido.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="s ml" aria-label="Mango Loco">
+  <div class="in">
+    <div class="hero-can" data-can="ml"></div>
+    <p class="k">A rebelde com açúcar</p>
+    <h2>Mango Loco</h2>
+    <p class="big" style="font-size:clamp(80px,22vw,180px)">1½</p>
+    <p>A única lata do ano com açúcar de verdade, e mesmo assim você dividiu uma. Viver perigosamente, mas com moderação. O caos responsável.</p>
+    <div class="grid2">
+      <div class="card"><b>85,5 g</b><span>de açúcar (57 g por lata). Uns 21 cubinhos. Todo o açúcar do seu ano veio daqui.</span></div>
+      <div class="card"><b>356 kcal</b><span>Em 1½ lata. As outras 57½ latas Ultra juntas somaram ~805. A manga louca cobra caro.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="s caf" aria-label="Cafeína">
+  <div class="in">
+    <p class="k">Cafeína total ingerida</p>
+    <p class="big" style="color:var(--green)"><span data-count="8.5" data-dec="1">8,5</span> g</p>
+    <p>Cerca de <b>8.500 mg</b>. O equivalente a umas <b>85 xícaras de café coado</b>. Se fosse café, você seria uma avó mineira.</p>
+    <div class="grid2">
+      <div class="card"><b>~144 mg</b><span>por lata em média. Abaixo dos 400 mg/dia que a FDA considera seguros pra adultos saudáveis. Relaxa. Mas só um pouco.</span></div>
+      <div class="card"><b>~295 h</b><span>com cafeína "ativa" no corpo (meia-vida de ~5 h × 59). Uns 12 dias inteiros vibrando numa frequência só sua.</span></div>
+    </div>
+    <p class="note" style="margin-top:14px">Matemática criativa, não laudo médico. Grávidas, crianças e pessoas sensíveis à cafeína: o rótulo já avisou, a gente só repete.</p>
+  </div>
+</section>
+
+<section class="s green" aria-label="Açúcar evitado">
+  <div class="in">
+    <p class="k">O plot twist fitness</p>
+    <h2>97,5% das suas latas eram zero açúcar.</h2>
+    <p>Se todas fossem Mango Loco, você teria engolido <b>3,36 kg de açúcar</b>. Em vez disso, ficou nos 85,5 g. Você economizou <b>3,28 kg de açúcar</b>, ou seja, um saco de 1 kg três vezes e ainda sobra pro cafezinho.</p>
+    <div class="meter" role="img" aria-label="97,5% sem açúcar"><i data-w="97.5"></i></div>
+    <p class="note">Zero açúcar, 100% zero paciência.</p>
+    <div class="grid2">
+      <div class="card"><b>~1.160 kcal</b><span>no ano todo de energético. Menos que um rodízio de pizza honesto.</span></div>
+      <div class="card"><b>12.800 kcal</b><span>poupadas por escolher Ultra. Equivale a ~128 brigadeiros que você pode comer sem culpa. Pode? Pode.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="s" aria-label="Ingredientes">
+  <div class="in">
+    <p class="k">O que tinha dentro de você</p>
+    <h2>Sua tabela nutricional anual</h2>
+    <div class="grid2">
+      <div class="card"><b>~111 g</b><span><b style="font:inherit;display:inline">Taurina</b> (~1.890 mg por lata). E não, não vem de touro. É sintética. O touro tá bem, obrigado.</span></div>
+      <div class="card"><b>B3, B6, B12</b><span>Vitaminas do complexo B. Sua urina provavelmente ficou num amarelo neon digno de patrocínio.</span></div>
+      <div class="card"><b>Sucralose + acessulfame</b><span>Os edulcorantes que adoçam a linha Ultra. Doce sem açúcar: a arte de enganar a língua.</span></div>
+      <div class="card"><b>CO₂</b><span>Gás carbônico suficiente pra uns arrotos discretos em reuniões importantes.</span></div>
+    </div>
+    <p class="note" style="margin-top:12px">Valores por lata de 473 ml segundo rótulos e o site da Monster Brasil; somatórios estimados.</p>
+  </div>
+</section>
+
+<section class="s" aria-label="Mês a mês">
+  <div class="in">
+    <p class="k">Seu ano em latas</p>
+    <h2>Novembro, o mês em que você virou a própria lata</h2>
+    <div class="months" id="months"></div>
+    <p class="note">Distribuição dramatizada a partir do total real de 59 latas. Dezembro conta só até o dia 4. Ainda dá tempo de fazer história.</p>
+  </div>
+</section>
+
+<section class="s" aria-label="Generosidade e gastos">
+  <div class="in">
+    <p class="k">Dados socioeconômicos</p>
+    <h2>Generosa? Tecnicamente.</h2>
+    <div class="grid2">
+      <div class="card"><b>1,7%</b><span>Taxa de generosidade: de 60 latas abertas, você abriu mão de exatamente 1 lata-equivalente. Madre Teresa tremeu.</span></div>
+      <div class="card"><b>2</b><span>Pessoas (ou a mesma pessoa duas vezes) que podem dizer "a Evelin dividiu comigo". Guardem esse print.</span></div>
+      <div class="card"><b>R$ 590</b><span>investidos em energia líquida (R$ 10 a lata, em média). Nenhum coach financeiro aprova. Nenhum se importa.</span></div>
+      <div class="card"><b>0</b><span>Latas desperdiçadas. Nenhuma ficou pela metade esquecida na mesa. Respeito.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="s intro" aria-label="Resumo">
+  <div class="in">
+    <p class="k">Sua personalidade energética 2026</p>
+    <div class="summary">
+      <svg class="claw" viewBox="0 0 200 300" style="right:-30px;top:-20px;width:160px;opacity:.25"><g fill="none" stroke="#8be000" stroke-width="16" stroke-linecap="round"><path d="M40 10 C 30 120 50 200 30 290"/><path d="M100 0 C 95 110 110 210 96 300"/><path d="M160 14 C 150 120 170 200 152 286"/></g></svg>
+      <h2 style="color:var(--green);margin:0">A Manga Zero Caótica</h2>
+      <p style="margin:8px 0 0">Gosta de festa, mas sem açúcar. Divide, mas raramente. Dorme? Às vezes.</p>
+      <dl>
+        <div><dt>Latas</dt><dd>59</dd></div>
+        <div><dt>Litros</dt><dd>27,9 L</dd></div>
+        <div><dt>Sabor nº 1</dt><dd style="color:var(--ufm)">Ultra Fiesta Mango</dd></div>
+        <div><dt>Cafeína</dt><dd>~8,5 g</dd></div>
+        <div><dt>Zero açúcar</dt><dd>97,5%</dd></div>
+        <div><dt>Latas divididas</dt><dd>2</dd></div><div><dt>Investimento</dt><dd>R$ 590</dd></div>
+      </dl>
+    </div>
+    <p class="note" style="margin-top:16px">Tire print e mande pra quem dividiu lata com você. Ela merece saber que foi 1,7% do seu ano.</p>
+  </div>
+</section>
+
+<section class="s caf" aria-label="Fontes">
+  <div class="in src">
+    <p class="k">Letras miúdas</p>
+    <h2>Te vejo em 2027. Acordada, com certeza.</h2>
+    <p>Retrospectiva feita por fã, sem nenhuma relação com a Monster Energy. As quantidades são reais; o resto é matemática criativa com fontes:</p>
+    <ul>
+      <li><a href="https://www.monsterenergy.com/pt-br/energy-drinks/juice-monster/monster-energy-juice-mango-loco/">Monster Brasil: Mango Loco</a> (147 mg de cafeína, 237 kcal, 57 g de açúcar por lata)</li>
+      <li><a href="https://www.monsterenergy.com/pt-br/energy-drinks/monster-ultra/monster-ultra-fiesta/">Monster Brasil: Ultra Fiesta</a> (144 mg de cafeína, 0 g de açúcar, 14 kcal)</li>
+      <li><a href="https://www.paodeacucar.com/produto/1633818/energetico-ultra-fiesta-mango-zero-acucar-monster-lata-473ml">Rótulo no Pão de Açúcar</a> (taurina 800 mg/200 ml, cafeína 61 mg/200 ml)</li>
+      <li><a href="https://www.fda.gov/consumers/consumer-updates/spilling-beans-how-much-caffeine-too-much">FDA: 400 mg de cafeína por dia</a></li>
+    </ul>
+    <p class="note">Strawberry Dreams e Zero Ultra foram estimadas com os valores médios da linha Ultra. Preço médio e distribuição mensal são estimativas.</p>
+  </div>
+</section>
+
+</main>
+
+<nav class="nav"><button id="prev" aria-label="Slide anterior">←</button><span id="pos">1 / 15</span><button id="next" aria-label="Próximo slide">→</button></nav>
+
+<script>
+{
+const C={ufm:['#5fe6cd','#0f9b8e','ULTRA','#ff9a2e'],zu:['#ffffff','#c9d1d8','ZERO'],usd:['#ffb0d6','#b58cff','ULTRA'],ml:['#5cc8ff','#0b62b5','LOCO']};
+let uid=0;
+const can=(k,ghost)=>{const[a,b,t,band]=C[k];const id='g'+(uid++);const sc=k==='zu'?'#3d7a00':'#8be000';
+ return `<svg viewBox="0 0 60 116" aria-hidden="true" style="opacity:${ghost?.28:1}"><defs><linearGradient id="${id}" x1="0" x2="1"><stop offset="0" stop-color="${b}"/><stop offset=".35" stop-color="${a}"/><stop offset=".6" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs>
+ <rect x="6" y="10" width="48" height="100" rx="9" fill="url(#${id})"/><rect x="9" y="4" width="42" height="10" rx="4" fill="#cfd6d2"/><ellipse cx="30" cy="5" rx="19" ry="3" fill="#eef2ef"/>
+ <g stroke="${sc}" stroke-width="4" stroke-linecap="round" fill="none"><path d="M20 30 C18 50 22 66 18 84"/><path d="M30 28 C29 48 32 66 29 86"/><path d="M40 30 C38 50 42 66 38 84"/></g>
+ <rect x="6" y="92" width="48" height="10" fill="${band||'rgba(0,0,0,.25)'}"/><text x="30" y="100" text-anchor="middle" font-family="Anton,sans-serif" font-size="8" fill="#fff">${t}</text>
+ <rect x="10" y="14" width="5" height="90" rx="2" fill="rgba(255,255,255,.35)"/></svg>`};
+// waffle: 60 slots, half cans ghosted
+const slots=[...Array(33).fill(['ufm']),...Array(21).fill(['zu']),...Array(3).fill(['usd']),['usd',1],['ml'],['ml',1]];
+document.getElementById('waffle').innerHTML=slots.map(([k,g])=>can(k,g)).join('');
+document.querySelectorAll('[data-can]').forEach(e=>e.innerHTML=can(e.dataset.can));
+// ranking
+const R=[['Ultra Fiesta Mango',33,'33','var(--ufm)'],['Zero Ultra',21,'21','var(--zu)'],['Ultra Strawberry Dreams',3.5,'3½','var(--usd)'],['Mango Loco',1.5,'1½','var(--ml)']];
+document.getElementById('rank').innerHTML=R.map(([n,v,l,c],i)=>`<li><span class="n">${i+1}</span><div><div class="t" style="color:${c}">${n}</div><div class="bar" style="background:${c}" data-w="${v/33*100}"></div></div><span class="v">${l}</span></li>`).join('');
+// months
+const M=[['Jan',4],['Fev',3],['Mar',5],['Abr',4],['Mai',5],['Jun',6],['Jul',4],['Ago',6],['Set',5],['Out',6],['Nov',7],['Dez',4]];
+document.getElementById('months').innerHTML=M.map(([m,v])=>`<div><b>${v}</b><u class="${v===7?'max':''}" data-h="${v/7*100}"></u><small>${m}</small></div>`).join('');
+// deck nav
+const deck=document.getElementById('deck'),S=[...deck.children],bars=document.getElementById('bars'),pos=document.getElementById('pos');
+bars.innerHTML=S.map((s,i)=>`<button aria-label="Ir para slide ${i+1}"><i></i></button>`).join('');
+const B=[...bars.children];let cur=0;
+const go=i=>{i=Math.max(0,Math.min(S.length-1,i));S[i].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',inline:'start',block:'nearest'})};
+B.forEach((b,i)=>b.onclick=()=>go(i));
+document.getElementById('prev').onclick=()=>go(cur-1);
+document.getElementById('next').onclick=()=>go(cur+1);
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fmt=(v,d)=>v.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const animate=s=>{
+ s.querySelectorAll('[data-count]').forEach(e=>{if(e.dataset.ran)return;e.dataset.ran=1;const end=+e.dataset.count,d=+(e.dataset.dec||0);if(reduce){e.textContent=fmt(end,d);return}
+  const t0=performance.now();const step=t=>{const p=Math.min(1,(t-t0)/1200),q=1-(1-p)**3;e.textContent=fmt(end*q,d);if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)});
+ s.querySelectorAll('[data-w]').forEach(e=>e.style.width=e.dataset.w+'%');
+ s.querySelectorAll('[data-h]').forEach(e=>e.style.height=e.dataset.h+'%');
+};
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting&&en.intersectionRatio>.55){cur=S.indexOf(en.target);
+ B.forEach((b,i)=>b.classList.toggle('done',i<=cur));pos.textContent=`${cur+1} / ${S.length}`;animate(en.target)}}),{root:deck,threshold:[.55,.9]});
+S.forEach(s=>io.observe(s));
+}
+</script>
+</body>
+</html>
